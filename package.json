@@ -1,0 +1,20 @@
+{
+  "name": "quest-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run",
+    "check": "tsc && biome check . && vitest run",
+    "fix": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@fontsource-variable/geologica": "^5.3.1",
+    "@fontsource/marck-script": "^5.3.1",
+    "@fontsource/prata": "^5.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

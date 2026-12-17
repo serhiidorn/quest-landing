@@ -1,0 +1,65 @@
+[
+  {
+    "about": "weekday, included players",
+    "quest": 148,
+    "date": "2026-12-17",
+    "players": 4,
+    "code": false,
+    "total": 1800,
+    "discount": 0
+  },
+  {
+    "about": "two extra players",
+    "quest": 148,
+    "date": "2026-12-17",
+    "players": 6,
+    "code": false,
+    "total": 2200,
+    "discount": 0
+  },
+  {
+    "about": "Saturday",
+    "quest": 231,
+    "date": "2026-12-19",
+    "players": 2,
+    "code": false,
+    "total": 1400,
+    "discount": 0
+  },
+  {
+    "about": "Sunday with an extra player",
+    "quest": 304,
+    "date": "2026-12-20",
+    "players": 5,
+    "code": false,
+    "total": 1700,
+    "discount": 0
+  },
+  {
+    "about": "Friday is a weekday",
+    "quest": 231,
+    "date": "2026-12-18",
+    "players": 4,
+    "code": false,
+    "total": 1200,
+    "discount": 0
+  },
+  {
+    "about": "code on a weekday",
+    "quest": 112,
+    "date": "2026-12-17",
+    "players": 3,
+    "code": true,
+    "total": 1190,
+    "discount": 210
+  },
+  {
+    "about": "code covers the whole sum",
+    "quest": 148,
+    "date": "2026-12-19",
+    "players": 6,
+    "code": true,
+    "total": 2040,
+    "discount": 360
+  }
+]

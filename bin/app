@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Project control script. Run bin/app for the command list. PHP, Composer and Node run only in containers.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export HOST_UID=${HOST_UID:-$(id -u)} HOST_GID=${HOST_GID:-$(id -g)}
+
+node() { docker compose run --rm -T node "$@"; }
+php() { docker compose run --rm -T --no-deps -u app -e COMPOSER_HOME=/tmp/composer php "$@"; }
+
+case "${1:-}" in
+  setup)     # first run on a new computer
+    [ -f .env ] || { cp .env.example .env; chmod 600 .env; }
+    mkdir -p var
+    docker compose build
+    php composer install --no-interaction
+    node npm ci
+    node npm run build
+    php php bin/seed.php
+    docker compose up -d
+    echo "Done: http://localhost:8100" ;;
+  up)        docker compose up -d; echo "http://localhost:8100" ;;
+  down)      docker compose down ;;
+  telegram)  php php bin/telegram.php ;;
+  fresh)     php php bin/seed.php ;;
+  build)     node npm run build ;;
+  test)      php php vendor/bin/phpunit "${@:2}"; node npm test ;;
+  check)     # everything that must pass before a commit
+    php php vendor/bin/phpstan analyse --no-progress --memory-limit=512M
+    php php vendor/bin/phpunit
+    node npm run check ;;
+  fix)       node npm run fix ;;
+  composer)  php composer "${@:2}" ;;
+  npm)       node npm "${@:2}" ;;
+  *) echo "bin/app setup | up | down | telegram | fresh | build | test | check | fix | composer ... | npm ..." ;;
+esac

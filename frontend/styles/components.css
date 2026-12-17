@@ -1,0 +1,159 @@
+.button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 56px;
+  padding: 8px 32px;
+  background: var(--wine);
+  color: #fff;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: var(--wine-dark);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+}
+
+.button--light {
+  background: var(--paper);
+  color: var(--wine-dark);
+
+  &:hover {
+    background: #fff;
+  }
+
+  &:focus-visible {
+    outline-color: #fff;
+  }
+}
+
+.text-button {
+  display: inline-grid;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 450;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--wine);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* A photographic print with a white border */
+.print {
+  padding: 4.5% 4.5% 12%;
+  background: var(--paper);
+  box-shadow:
+    0 1px 2px rgb(44 26 10 / 0.2),
+    0 12px 26px -8px rgb(44 26 10 / 0.36);
+
+  & img {
+    width: 100%;
+  }
+}
+
+/* Radio buttons that look like cut paper labels */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  & label {
+    position: relative;
+    cursor: pointer;
+  }
+
+  & input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  & span {
+    display: grid;
+    place-items: center;
+    min-width: 48px;
+    min-height: 46px;
+    padding: 6px 15px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+
+  & label:hover span {
+    border-color: var(--ink);
+  }
+
+  & :checked + span {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+
+  & :focus-visible + span {
+    outline: 2px solid var(--wine);
+    outline-offset: 3px;
+  }
+
+  & :disabled + span {
+    background: transparent;
+    border-color: transparent;
+    color: var(--ink-soft);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+
+  & dt {
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+
+  & dd {
+    font-weight: 500;
+  }
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.error {
+  color: #a4102a;
+  font-size: 15px;
+  font-weight: 500;
+
+  &:empty {
+    display: none;
+  }
+}
+
+@media (width < 480px) {
+  .choices {
+    gap: 6px;
+
+    & span {
+      min-width: 44px;
+      padding-inline: 11px;
+    }
+  }
+}

@@ -1,0 +1,292 @@
+.steps {
+  background: var(--paper);
+}
+
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 48px);
+  margin-top: clamp(40px, 5vw, 72px);
+
+  /* A thread with knots, as on an investigation board */
+  & li {
+    position: relative;
+    padding-top: 40px;
+  }
+
+  & li::before,
+  & li::after {
+    content: '';
+    position: absolute;
+    background: var(--wine);
+  }
+
+  & li::before {
+    top: 8px;
+    left: 0;
+    width: calc(100% + clamp(24px, 3vw, 48px));
+    height: 2px;
+  }
+
+  & li:last-child::before {
+    width: 100vw;
+  }
+
+  & li::after {
+    top: 0;
+    left: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+  }
+
+  & p {
+    margin-top: 10px;
+  }
+}
+
+.steps,
+.audience {
+  overflow-x: clip;
+}
+
+.audience {
+  background: var(--paper);
+}
+
+main > .audience:not(.hero) {
+  padding-top: 0;
+}
+
+.audience__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 72px);
+  margin-top: clamp(28px, 3.4vw, 48px);
+
+  & li {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: start;
+    gap: 10px;
+    padding-top: 22px;
+    border-top: 1px solid var(--ink);
+  }
+}
+
+.certificate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 110px);
+  background: var(--wine);
+  color: #fff;
+  overflow: clip;
+
+  & :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+.certificate__copy > * + * {
+  margin-top: 22px;
+}
+
+.certificate__copy p {
+  max-width: 34em;
+}
+
+.certificate__price b {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.warrant {
+  position: relative;
+  aspect-ratio: 1.5;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: 10px;
+  padding: clamp(22px, 3.4vw, 52px);
+  background: linear-gradient(135deg, #e8c894, #d2a76c);
+  box-shadow: 0 30px 60px -20px rgb(20 0 4 / 0.8);
+  color: var(--ink);
+  rotate: 2.5deg;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: clamp(10px, 1.3vw, 20px);
+    border: 1px solid rgb(33 26 25 / 0.55);
+    outline: 1px solid rgb(33 26 25 / 0.3);
+    outline-offset: 3px;
+    pointer-events: none;
+  }
+
+  & p {
+    max-width: 62%;
+  }
+
+  & .warrant__title {
+    max-width: none;
+  }
+
+  & svg {
+    position: absolute;
+    right: 5%;
+    bottom: 4%;
+    width: 27%;
+  }
+}
+
+.warrant__name {
+  font: 400 clamp(17px, 1.6vw, 24px) / 1.2 var(--display);
+}
+
+.warrant__title {
+  align-self: end;
+  font: 400 clamp(30px, 3.9vw, 62px) / 1.05 var(--display);
+}
+
+.warrant__valid {
+  font-weight: 500;
+}
+
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px clamp(32px, 6vw, 104px);
+  background: var(--paper);
+
+  & details {
+    border-top: 1px solid var(--line);
+
+    &:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  & summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-block: 19px;
+    font-size: 19px;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: '';
+      flex: none;
+      width: 11px;
+      height: 11px;
+      margin: 6px 6px 0 0;
+      border: solid currentcolor;
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+      transition: rotate 0.2s;
+    }
+
+    &:hover {
+      color: var(--wine);
+    }
+  }
+
+  & [open] summary::after {
+    rotate: 225deg;
+    translate: 0 6px;
+  }
+
+  & details p {
+    max-width: 42em;
+    padding-bottom: 24px;
+  }
+}
+
+.contacts {
+  background: var(--ink);
+  color: #f3eeea;
+
+  & dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 30px clamp(24px, 4vw, 64px);
+    margin-top: clamp(28px, 3.4vw, 48px);
+  }
+
+  & dt {
+    color: #c9bfb8;
+    font-size: 15px;
+  }
+
+  & dd {
+    font-size: 20px;
+  }
+
+  & small {
+    display: block;
+    margin-top: 6px;
+    color: #d8d1cb;
+    font-size: 16px;
+  }
+
+  & a {
+    display: inline-block;
+    padding-block: 6px;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+
+  & :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@media (width < 960px) {
+  .steps__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 40px;
+
+    & li:nth-child(2)::before {
+      width: 100vw;
+    }
+  }
+
+  .certificate,
+  .faq,
+  .audience__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (width < 560px) {
+  .steps__list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+
+    & li {
+      padding: 0 0 34px 38px;
+    }
+
+    & li::before,
+    & li:nth-child(2)::before {
+      top: 8px;
+      left: 8px;
+      width: 2px;
+      height: 100%;
+    }
+
+    & li:last-child::before {
+      content: none;
+    }
+
+    & li::after {
+      top: 5px;
+    }
+  }
+}

@@ -1,0 +1,90 @@
+:root {
+  --plaster: #e4e3df;
+  --paper: #fbfaf6;
+  --ink: #211a19;
+  --ink-soft: #594e4a;
+  --wine: #7d1428;
+  --wine-dark: #5e0c1c;
+  --kraft: #dcb67c;
+  --line: rgb(33 26 25 / 0.2);
+
+  --display: Prata, 'Prata fallback', Georgia, serif;
+  --text: 'Geologica Variable', 'Geologica fallback', system-ui, sans-serif;
+  --hand: 'Marck Script', cursive;
+
+  --gutter: max(clamp(16px, 4vw, 72px), (100vw - 1560px) / 2);
+  --space: clamp(64px, 8.5vw, 136px);
+}
+
+/* Metrics of the fallbacks are close to the web fonts, so the page does not jump when they arrive. */
+@font-face {
+  font-family: 'Prata fallback';
+  src: local('Georgia'), local('Gelasio'), local('DejaVu Serif');
+  size-adjust: 106%;
+  ascent-override: 98%;
+  descent-override: 29%;
+}
+
+@font-face {
+  font-family: 'Geologica fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 107%;
+  ascent-override: 91%;
+  descent-override: 25%;
+}
+
+html {
+  text-size-adjust: 100%;
+  scroll-padding-top: 76px;
+}
+
+body {
+  background: var(--plaster);
+  color: var(--ink);
+  font: 350 17px / 1.55 var(--text);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2 {
+  font: 400 clamp(32px, 4.1vw, 64px) / 1.1 var(--display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h3 {
+  font: 400 clamp(22px, 1.8vw, 28px) / 1.22 var(--display);
+  text-wrap: balance;
+}
+
+h4 {
+  font: 600 17px / 1.4 var(--text);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+main > section:not(.hero) {
+  padding: var(--space) var(--gutter);
+}
+
+:focus-visible {
+  outline: 2px solid var(--wine);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--wine);
+  color: #fff;
+}
+
+.not-found {
+  display: grid;
+  place-content: center;
+  gap: 20px;
+  min-height: 100svh;
+  padding: var(--gutter);
+}
